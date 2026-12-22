@@ -39,7 +39,7 @@ header img{height:30px;display:block;margin:auto}
 .precio{display:flex;align-items:baseline;gap:12px;font-family:Cinzel,serif;margin-bottom:20px}
 .precio b{font-size:38px;color:var(--gold2)}.precio s{font-size:19px;color:var(--mute)}
 .precio span{font:14px Montserrat;color:var(--mute)}
-.cupo{margin-bottom:22px}.cupo p{font-weight:600;margin-bottom:8px}.barra{height:6px;background:#2c281e}.barra i{display:block;height:100%;background:var(--gold)}
+.reloj{margin-bottom:22px}.reloj p{font-weight:600;margin-bottom:8px}#reloj{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}#reloj:empty{display:none}#reloj div{border:1px solid var(--line);padding:9px 4px}#reloj b{display:block;font:700 25px/1.2 Cinzel,serif;color:var(--gold2)}#reloj small{font-size:13px;color:var(--mute)}
 fieldset{border:0;margin-bottom:18px}
 legend{font-weight:600;margin-bottom:8px}
 .ops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ops.dos{grid-template-columns:1fr 1fr}
@@ -84,7 +84,7 @@ footer{padding:44px 0 60px;border-top:1px solid rgba(255,255,255,.07);color:var(
     <h1>MARCUS</h1>
     <p class="lead">Playera de compresión negra para hombre. Laurel con Φ al frente y, en la espalda, la frase de Marco Aurelio en dorado.</p>
     <div class="precio"><b>$449</b><s>$499</s><span>precio de preventa</span></div>
-    <div class="cupo"><p id="cupo"></p><div class="barra"><i id="barra"></i></div></div>
+    <div class="reloj"><p id="cierreTxt"></p><div id="reloj" role="timer"></div></div>
     <fieldset><legend>Talla</legend><div class="ops" id="tallas"></div></fieldset>
     <fieldset><legend>Entrega</legend><div class="ops dos" id="entregas"></div></fieldset>
     <div class="total"><span>Total</span><span id="total" aria-live="polite"></span></div>
@@ -142,10 +142,9 @@ footer{padding:44px 0 60px;border-top:1px solid rgba(255,255,255,.07);color:var(
 const CONFIG = {
   estado: "borrador",            // "borrador", "abierta" o "cerrada"
   precio: 449,
-  lugares: 30,                   // lugares a precio de preventa
-  pagados: 0,                    // pedidos YA pagados: actualizar con cada venta, siempre el número real
   envio: 120,                    // supuesto: falta cotizar
-  cierre: "14 de febrero",
+  cierra: "2027-02-14T23:59:59-06:00",   // fin real del precio de preventa, hora de Guadalajara. No alargarla.
+  precioNormal: 499,
   entrega: "9 de abril de 2027",
   whats: "",                     // número con lada
   domicilio: "",
@@ -166,6 +165,8 @@ const CONFIG = {
 };
 /* ========================================= */
 const $ = id => document.getElementById(id);
+const fin = new Date(CONFIG.cierra).getTime(), vencida = () => Date.now() >= fin;
+CONFIG.cierre = new Intl.DateTimeFormat("es-MX", {day: "numeric", month: "long", timeZone: "America/Mexico_City"}).format(fin);
 const tallas = Object.keys(CONFIG.ligas);
 const entregas = [["envio", "Envío a México", "+$" + CONFIG.envio], ["gdl", "Guadalajara", "Gratis, en persona"]];
 $("tallas").innerHTML = tallas.map(t => `<label class="op"><input type="radio" name="talla" id="t-${t}" value="${t}"><span>${t}</span></label>`).join("");
@@ -180,23 +181,34 @@ for (const e of document.querySelectorAll("[data-c]")) {
   if (!v) e.className = "falta";
 }
 $("borrador").hidden = CONFIG.estado !== "borrador" && listas;
-const quedan = Math.max(0, CONFIG.lugares - CONFIG.pagados);
-$("cupo").textContent = quedan ? `${quedan === 1 ? "Queda 1 lugar" : `Quedan ${quedan} de ${CONFIG.lugares} lugares`} a $${CONFIG.precio}` : `Se acabaron los lugares a $${CONFIG.precio}`;
-$("barra").style.width = 100 * quedan / CONFIG.lugares + "%";
 const valor = n => document.querySelector(`input[name=${n}]:checked`)?.value;
 const pinta = () => {
   const t = valor("talla"), e = valor("entrega"), total = CONFIG.precio + (e === "envio" ? CONFIG.envio : 0);
-  const liga = t && quedan && listas && CONFIG.estado === "abierta" ? CONFIG.ligas[t][e] : "";
+  const liga = t && !vencida() && listas && CONFIG.estado === "abierta" ? CONFIG.ligas[t][e] : "";
   const a = $("pagar");
   $("total").textContent = "$" + total + " MXN";
   a.setAttribute("aria-disabled", String(!liga));
   if (liga) a.href = liga; else a.removeAttribute("href");
-  a.textContent = CONFIG.estado === "cerrada" || !quedan ? "Preventa cerrada" : !t ? "Elige tu talla" : liga ? `Apartar talla ${t} por $${total}` : CONFIG.estado === "borrador" ? `Apartar talla ${t} por $${total} (aún sin liga)` : `Talla ${t} no disponible`;
+  a.textContent = CONFIG.estado === "cerrada" || vencida() ? "Preventa cerrada" : !t ? "Elige tu talla" : liga ? `Apartar talla ${t} por $${total}` : CONFIG.estado === "borrador" ? `Apartar talla ${t} por $${total} (aún sin liga)` : `Talla ${t} no disponible`;
   $("nota").textContent = `Se envía a más tardar el ${CONFIG.entrega}. Pagas en la página de Mercado Pago.`;
 };
 document.addEventListener("change", pinta);
+let ciclo;
+const tic = () => {
+  if (vencida() || CONFIG.estado === "cerrada") {
+    $("cierreTxt").textContent = `La preventa cerró. MARCUS ahora cuesta $${CONFIG.precioNormal}.`;
+    $("reloj").textContent = "";
+    clearInterval(ciclo);
+    return pinta();
+  }
+  const x = Math.floor((fin - Date.now()) / 1000);
+  $("cierreTxt").textContent = `El precio de $${CONFIG.precio} termina el ${CONFIG.cierre}. Después, $${CONFIG.precioNormal}.`;
+  $("reloj").innerHTML = [["días", x / 86400], ["horas", x / 3600 % 24], ["min", x / 60 % 60], ["seg", x % 60]].map(([n, v]) => `<div><b>${Math.floor(v)}</b><small>${n}</small></div>`).join("");
+};
+ciclo = setInterval(tic, 1000);
 for (const b of document.querySelectorAll("[data-f]")) b.addEventListener("click", () => { const f = $("fotos"); f.scrollTo({left: f.children[b.dataset.f].offsetLeft - f.children[0].offsetLeft, behavior: "smooth"}); });
 pinta();
+tic();
 }
 </script>
 </body>
