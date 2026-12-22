@@ -31,9 +31,9 @@ header img{height:30px;display:block;margin:auto}
 .fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;scrollbar-width:none}
 .fotos figure{flex:0 0 100%;scroll-snap-align:start;background:#d3cfc7;aspect-ratio:5/6;overflow:hidden;position:relative}
 .fotos img{width:100%;height:100%;object-fit:cover;display:block}
-.fotos figcaption{position:absolute;left:14px;bottom:12px;color:#26221a;font-size:13px}
+.hueco{height:100%;display:grid;place-content:center;text-align:center;padding:30px;background:#1a1710;border:2px dashed var(--gold)}.hueco b{font:700 26px Cinzel,serif;color:var(--gold2)}
 .mini{display:flex;gap:8px;margin-top:10px}
-.mini button{flex:1}
+.mini button{flex:1;padding:8px 4px;font-size:14px}
 .info h1{font-size:clamp(34px,6vw,54px)}
 .info .lead{color:var(--mute);margin:12px 0 18px}
 .precio{display:flex;align-items:baseline;gap:12px;font-family:Cinzel,serif;margin-bottom:20px}
@@ -76,11 +76,8 @@ footer{padding:44px 0 60px;border-top:1px solid rgba(255,255,255,.07);color:var(
 <main>
 <div class="wrap compra">
   <div>
-    <div class="fotos" id="fotos" tabindex="0" aria-label="Fotos de la playera">
-      <figure><img src="../assets/espalda-becomes.jpg" alt="Espalda: Φ de laurel y la frase What stands in the way becomes the way"><figcaption>Espalda (imagen digital)</figcaption></figure>
-      <figure><img src="../assets/frente-phi.jpg" alt="Frente: laurel dorado con Φ"><figcaption>Frente (imagen digital)</figcaption></figure>
-    </div>
-    <div class="mini"><button type="button" data-f="0">Espalda</button><button type="button" data-f="1">Frente</button></div>
+    <div class="fotos" id="fotos" tabindex="0" aria-label="Fotos de la playera"></div>
+    <div class="mini" id="mini"></div>
   </div>
   <div class="info">
     <h1>MARCUS</h1>
@@ -149,6 +146,13 @@ const CONFIG = {
   whats: "",                     // número con lada
   domicilio: "",
   medidas: {S: ["", ""], M: ["", ""], L: ["", ""], XL: ["", ""]},   // pecho y largo en cm
+  // Fotos reales de la playera terminada, guardadas en assets/. Sin archivo, sale el hueco marcado.
+  fotos: [
+    {nombre: "Espalda", archivo: "", toma: "Espalda completa, puesta en una persona"},
+    {nombre: "Frente",  archivo: "", toma: "Frente completo, puesta en una persona"},
+    {nombre: "Dorado",  archivo: "", toma: "Acercamiento al dorado y a la tela"},
+    {nombre: "Gym",     archivo: "", toma: "Entrenando con la playera"}
+  ],
   ligas: {                       // 8 ligas de Mercado Pago
     S:  {envio: "", gdl: ""},
     M:  {envio: "", gdl: ""},
@@ -163,16 +167,19 @@ const entregas = [["envio", "Envío a México", "+$" + CONFIG.envio], ["gdl", "G
 $("tallas").innerHTML = tallas.map(t => `<label class="op"><input type="radio" name="talla" id="t-${t}" value="${t}"><span>${t}</span></label>`).join("");
 $("entregas").innerHTML = entregas.map(([v, n, d], i) => `<label class="op"><input type="radio" name="entrega" id="e-${v}" value="${v}"${i ? "" : " checked"}><span>${n}<small>${d}</small></span></label>`).join("");
 $("medidas").innerHTML = tallas.map(t => `<tr><td>${t}</td>${CONFIG.medidas[t].map(m => `<td>${m ? m + " cm" : '<span class="falta">Falta</span>'}</td>`).join("")}</tr>`).join("");
+const listas = CONFIG.fotos.every(f => f.archivo);   // sin fotos reales no se puede pagar
+$("fotos").innerHTML = CONFIG.fotos.map(f => `<figure>${f.archivo ? `<img src="../assets/${f.archivo}" alt="MARCUS: ${f.toma}">` : `<div class="hueco"><b>Foto real</b><p>${f.toma}</p></div>`}</figure>`).join("");
+$("mini").innerHTML = CONFIG.fotos.map((f, i) => `<button type="button" data-f="${i}">${f.nombre}</button>`).join("");
 for (const e of document.querySelectorAll("[data-c]")) {
   const v = CONFIG[e.dataset.c];
   e.textContent = v || "Falta";
   if (!v) e.className = "falta";
 }
-$("borrador").hidden = CONFIG.estado !== "borrador";
+$("borrador").hidden = CONFIG.estado !== "borrador" && listas;
 const valor = n => document.querySelector(`input[name=${n}]:checked`)?.value;
 const pinta = () => {
   const t = valor("talla"), e = valor("entrega"), total = CONFIG.precio + (e === "envio" ? CONFIG.envio : 0);
-  const liga = t && CONFIG.estado === "abierta" ? CONFIG.ligas[t][e] : "";
+  const liga = t && listas && CONFIG.estado === "abierta" ? CONFIG.ligas[t][e] : "";
   const a = $("pagar");
   $("total").textContent = "$" + total + " MXN";
   a.setAttribute("aria-disabled", String(!liga));
