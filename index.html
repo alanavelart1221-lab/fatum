@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FATUM · Lista de espera Drop 01 "MARCUS"</title>
-<meta name="description" content="Playera de compresión negra con detalles dorados. Únete a la lista de espera y apártala a $499 en preventa.">
-<meta property="og:title" content="FATUM · Drop 01 &quot;MARCUS&quot; · Lista de espera">
-<meta property="og:description" content="Únete a la lista y aparta la tuya a $499 en preventa.">
-<meta property="og:image" content="assets/og.jpg">
+<title>FATUM · Rutina de gimnasio de 4 semanas, gratis</title>
+<meta name="description" content="Una rutina de 4 días por semana para levantar un poquito más cada vez. Regístrate y ábrela al momento.">
+<meta property="og:title" content="FATUM · Rutina de 4 semanas, gratis">
+<meta property="og:description" content="Levanta un poquito más cada semana. Regístrate y ábrela al momento.">
+<meta property="og:image" content="assets/og-rutina.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="assets/favicon.png">
@@ -63,6 +63,10 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(24px,4vw,36px);text-
 #lista{background:linear-gradient(180deg,var(--bg),#120f09 40%,var(--bg))}
 .formbox{max-width:620px;margin:36px auto 0;border:1px solid var(--line);padding:30px 26px 10px;background:rgba(0,0,0,.35)}
 .formbox iframe{width:100%;border:0;min-height:620px}
+.hojas{display:flex;justify-content:center;gap:18px;margin-top:52px}
+.hojas img{width:min(44%,250px);height:auto;border:1px solid var(--line)}
+.feats.tres{grid-template-columns:repeat(3,1fr)}
+.quote p.marcus{font-family:Montserrat,sans-serif;font-weight:400;font-size:16px;letter-spacing:0;line-height:1.6;max-width:560px;margin:16px auto 0}
 .regalo{max-width:620px;margin:36px auto 0;border:1px solid var(--gold);padding:30px 26px;text-align:center;background:rgba(0,0,0,.35);outline:none}
 .regalo[hidden]{display:none}
 .regalo h3{font-family:Cinzel,serif;font-size:24px;line-height:1.25;color:var(--gold2)}
@@ -73,7 +77,7 @@ footer .soc{display:flex;gap:26px;justify-content:center;margin:18px 0;letter-sp
 footer .soc a{text-decoration:none;color:var(--ink)}
 footer .soc a:hover{color:var(--gold)}
 @media(max-width:760px){
- .feats{grid-template-columns:1fr 1fr}
+ .feats,.feats.tres{grid-template-columns:1fr}
  .steps{grid-template-columns:1fr;gap:30px}
  .gallery{grid-template-columns:1fr;gap:10px}
  .cap{display:none}
@@ -90,69 +94,48 @@ footer .soc a:hover{color:var(--gold)}
 
 <div class="hero">
   <div class="wrap">
-    <img class="emb" src="assets/emblema.svg" alt="">
-    <div class="eyebrow">Drop 01 · MARCUS</div>
-    <h1>Lo que estorba el camino, marca el camino.</h1>
-    <div class="rule"></div>
-    <p class="sub">Playera de compresión negra con detalles dorados. La primera pieza de FATUM.</p>
-    <div class="price"><span>Preventa</span><b>$499</b><span>Después $599</span></div><br>
-    <a class="btn" href="#lista">Quiero estar en la lista</a>
-    <p class="counter">Al registrarte te llevas <strong>gratis una rutina de 4 semanas</strong>.<br>La lista entra <strong>48 horas antes</strong> que todos.</p>
-  </div>
-</div>
-
-<div class="wrap">
-  <div class="gallery">
-    <figure><img src="assets/frente-phi.jpg" alt="Playera FATUM MARCUS, frente con laurel dorado y Φ"></figure>
-    <figure><img src="assets/mock-marco-espalda-frase-EN.jpg" alt="Playera FATUM MARCUS, espalda con Φ de laurel y frase de Marco Aurelio"></figure>
-  </div>
-  <div class="cap"><span>Frente · Laurel + Φ</span><span>Espalda · Φ + Meditaciones V.20</span></div>
-</div>
-
-<section>
-  <div class="wrap">
-    <div class="feats">
-      <div class="feat"><h3>Compresión</h3><p>Corte ajustado que marca y se mueve contigo en cada serie.</p></div>
-      <div class="feat"><h3>Dorado</h3><p>Laurel con Φ al frente y frase de Marco Aurelio en la espalda.</p></div>
-      <div class="feat"><h3>Primer lote</h3><p>Los de la lista eligen talla antes que nadie.</p></div>
-      <div class="feat"><h3>Preventa</h3><p>Los de la lista la apartan primero a $499. Después cuesta $599.</p></div>
+    <h1>Cuatro semanas.<br><span class="gold">Poco a poco.</span></h1>
+    <p class="sub" style="margin-top:22px">Una rutina de gimnasio, gratis, para levantar un poquito más cada semana.</p>
+    <a class="btn" style="margin-top:32px" href="#lista">Quiero mi rutina</a>
+    <div class="hojas">
+      <img src="assets/rutina-semanas.png" alt="Página de la rutina con el plan de las cuatro semanas" width="524" height="1138">
+      <img src="assets/rutina-dia1.png" alt="Página de la rutina con los ejercicios del día 1, Torso A" width="524" height="1138">
     </div>
   </div>
-</section>
+</div>
 
-<section class="quote">
+<section style="padding-top:10px">
   <div class="wrap">
-    <p>“What stands in the way<br>becomes the way.”</p>
-    <small>Marco Aurelio · Meditaciones V.20</small>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow" style="text-align:center">Cómo funciona</div>
-    <h2 style="margin-top:12px">Tres pasos</h2>
-    <div class="steps">
-      <div class="step"><h3>Únete</h3><p>Deja tu nombre, WhatsApp y talla. Toma 30 segundos.</p></div>
-      <div class="step"><h3>Te avisamos</h3><p>Antes que a nadie, te escribimos por WhatsApp cuando abra la preventa.</p></div>
-      <div class="step"><h3>Apártala</h3><p>Aseguras tu pieza del primer lote a $499, antes de que suba a $599.</p></div>
+    <div class="feats tres">
+      <div class="feat"><h3>4 días por semana</h3><p>Dos de torso y dos de pierna. Si solo puedes ir 3 días, también te dice cómo.</p></div>
+      <div class="feat"><h3>Una sola regla</h3><p>Una repetición más o el siguiente peso. Siempre sabes qué te toca hoy.</p></div>
+      <div class="feat"><h3>Hecha para tu cel</h3><p>Cada ejercicio trae su técnica, su descanso y dónde anotar tus pesos.</p></div>
     </div>
   </div>
 </section>
 
 <section id="lista">
   <div class="wrap">
-    <div class="eyebrow" style="text-align:center">Lista de espera</div>
-    <h2 style="margin-top:12px">Aparta tu lugar</h2>
-    <p style="text-align:center;max-width:520px;margin:14px auto 0">Al terminar tu registro, aquí mismo aparece tu rutina de gimnasio de 4 semanas, gratis.</p>
+    <div class="eyebrow" style="text-align:center">Gratis</div>
+    <h2 style="margin-top:12px">Regístrate y ábrela</h2>
+    <p style="text-align:center;max-width:520px;margin:14px auto 0">Al terminar tu registro, tu rutina aparece aquí mismo. También entras a la lista de nuestra primera playera.</p>
     <div class="regalo" id="regalo" tabindex="-1" hidden>
       <h3>Tu rutina de 4 semanas</h3>
       <p id="regalo-txt">Ya estás en la lista. Este es tu regalo.</p>
       <a class="btn" href="rutina/">Abrir mi rutina</a>
     </div>
     <div class="formbox">
-      <iframe data-tally-src="https://tally.so/embed/BE1Eye?hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" title="Lista de espera FATUM"></iframe>
+      <iframe data-tally-src="https://tally.so/embed/BE1Eye?hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" title="Registro FATUM"></iframe>
     </div>
     <p class="formfallback">¿No carga el formulario? <a id="tally-aparte" href="https://tally.so/r/BE1Eye" target="_blank" rel="noopener">Ábrelo aquí</a> y regresa a esta página por tu rutina.</p>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <div class="eyebrow">Lo que viene</div>
+    <h2 style="margin-top:12px">MARCUS</h2>
+    <p class="marcus">Nuestra primera playera de compresión, negra con dorado. Todavía estamos haciendo la muestra: aquí vas a ver fotos reales, no imágenes digitales. Si te registras, entras a la preventa 48 horas antes, a $499. Después cuesta $599.</p>
   </div>
 </section>
 
