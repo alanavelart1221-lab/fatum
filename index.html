@@ -63,6 +63,10 @@ h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(24px,4vw,36px);text-
 #lista{background:linear-gradient(180deg,var(--bg),#120f09 40%,var(--bg))}
 .formbox{max-width:620px;margin:36px auto 0;border:1px solid var(--line);padding:30px 26px 10px;background:rgba(0,0,0,.35)}
 .formbox iframe{width:100%;border:0;min-height:620px}
+.regalo{max-width:620px;margin:36px auto 0;border:1px solid var(--gold);padding:30px 26px;text-align:center;background:rgba(0,0,0,.35);outline:none}
+.regalo[hidden]{display:none}
+.regalo h3{font-family:Cinzel,serif;font-size:24px;line-height:1.25;color:var(--gold2)}
+.regalo p{margin:10px 0 22px}
 .formfallback{text-align:center;font-size:13px;color:var(--mute);margin-top:14px}
 footer{text-align:center;padding:50px 0 60px;border-top:1px solid rgba(255,255,255,.06);color:var(--mute);font-size:13px}
 footer .soc{display:flex;gap:26px;justify-content:center;margin:18px 0;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
@@ -93,7 +97,7 @@ footer .soc a:hover{color:var(--gold)}
     <p class="sub">Playera de compresión negra con detalles dorados. La primera pieza de FATUM.</p>
     <div class="price"><span>Preventa</span><b>$499</b><span>Después $599</span></div><br>
     <a class="btn" href="#lista">Quiero estar en la lista</a>
-    <p class="counter">La lista entra <strong>48 horas antes</strong> que todos.</p>
+    <p class="counter">Al registrarte te llevas <strong>gratis una rutina de 4 semanas</strong>.<br>La lista entra <strong>48 horas antes</strong> que todos.</p>
   </div>
 </div>
 
@@ -139,10 +143,16 @@ footer .soc a:hover{color:var(--gold)}
   <div class="wrap">
     <div class="eyebrow" style="text-align:center">Lista de espera</div>
     <h2 style="margin-top:12px">Aparta tu lugar</h2>
+    <p style="text-align:center;max-width:520px;margin:14px auto 0">Al terminar tu registro, aquí mismo aparece tu rutina de gimnasio de 4 semanas, gratis.</p>
+    <div class="regalo" id="regalo" tabindex="-1" hidden>
+      <h3>Tu rutina de 4 semanas</h3>
+      <p id="regalo-txt">Ya estás en la lista. Este es tu regalo.</p>
+      <a class="btn" href="rutina/">Abrir mi rutina</a>
+    </div>
     <div class="formbox">
       <iframe data-tally-src="https://tally.so/embed/BE1Eye?hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" title="Lista de espera FATUM"></iframe>
     </div>
-    <p class="formfallback">¿No carga el formulario? <a href="https://tally.so/r/BE1Eye">Ábrelo aquí</a>.</p>
+    <p class="formfallback">¿No carga el formulario? <a id="tally-aparte" href="https://tally.so/r/BE1Eye" target="_blank" rel="noopener">Ábrelo aquí</a> y regresa a esta página por tu rutina.</p>
   </div>
 </section>
 
@@ -157,6 +167,22 @@ footer .soc a:hover{color:var(--gold)}
 
 <script>
 var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
+
+// Muestra la rutina cuando Tally avisa que el registro se envió.
+(function(){
+  var caja=d.getElementById("regalo"),txt=d.getElementById("regalo-txt");
+  function mostrar(){caja.hidden=false}
+  try{if(localStorage.getItem("fatum-rutina"))mostrar()}catch(e){}
+  window.addEventListener("message",function(e){
+    if(e.origin!=="https://tally.so"||typeof e.data!=="string"||e.data.indexOf("Tally.FormSubmitted")<0)return;
+    try{localStorage.setItem("fatum-rutina","1")}catch(x){}
+    txt.textContent="Ya estás en la lista. Este es tu regalo.";
+    mostrar();caja.scrollIntoView({behavior:"smooth",block:"center"});caja.focus({preventScroll:true});
+  });
+  d.getElementById("tally-aparte").addEventListener("click",function(){
+    txt.textContent="Cuando termines tu registro, abre aquí tu regalo.";mostrar();
+  });
+})();
 </script>
 </body>
 </html>
